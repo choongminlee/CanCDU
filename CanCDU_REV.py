@@ -124,6 +124,7 @@ PAYLOAD_FIELDS = [
     # 26.11.11 DT
     ("sigma_from_R_cog_yaw_deg", "f", 1.0, ".12f"),
     ("sigma_from_P_yaw_deg", "f", 1.0, ".12f"),
+    ("lever",              "i", 1,                  "d"),
 ]
 
 MESSAGE_FIELDS = [
@@ -291,9 +292,9 @@ with open(output_path, mode="w", newline="", encoding="utf-8") as output_file:
                                         f"[s0 gyro] {get('sample0_gyro_x_dps', 0.0):.3f}, "
                                         f"{get('sample0_gyro_y_dps', 0.0):.3f}, "
                                         f"{get('sample0_gyro_z_dps', 0.0):.3f}, "
-                                        f"[s0 accl] {get('sample0_acc_x_mpss', 0.0):.3f}, "
-                                        f"{get('sample0_acc_y_mpss', 0.0):.3f}, "
-                                        f"{get('sample0_acc_z_mpss', 0.0):.3f}, "
+                                        # f"[s0 accl] {get('sample0_acc_x_mpss', 0.0):.3f}, "
+                                        # f"{get('sample0_acc_y_mpss', 0.0):.3f}, "
+                                        # f"{get('sample0_acc_z_mpss', 0.0):.3f}, "
                                         # f"[s1 gyro] {get('sample1_gyro_x_dps', 0.0):.3f}, "
                                         # f"{get('sample1_gyro_y_dps', 0.0):.3f}, "
                                         # f"{get('sample1_gyro_z_dps', 0.0):.3f}, "
@@ -314,8 +315,9 @@ with open(output_path, mode="w", newline="", encoding="utf-8") as output_file:
                                         f"[hmi] {get('hmi_acu_Lv', 0)}, "
                                         f"{get('hmi_wheel_speed_kph', 0.0):.2f}, "
                                         f"{get('hmi_wheel_angle_deg', 0.0):.6f}, "
-                                        f"[sigma cog yaw] {get('sigma_from_R_cog_yaw_deg', 0.0):.12f}, "
-                                        f"[sigma P yaw] {get('sigma_from_P_yaw_deg', 0.0):.12f}"
+                                        # f"[sigma cog yaw] {get('sigma_from_R_cog_yaw_deg', 0.0):.12f}, "
+                                        # f"[sigma P yaw] {get('sigma_from_P_yaw_deg', 0.0):.12f}"
+                                        f"[lever] {get('lever', 0)}"
                                         ,
                                         flush=True,
                                     )

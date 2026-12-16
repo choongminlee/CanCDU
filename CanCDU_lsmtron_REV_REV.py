@@ -44,6 +44,7 @@ REQUIRED_IDS = {
 POSITION_STRUCT = struct.Struct("<ii")
 HEIGHT_ATTITUDE_STRUCT = struct.Struct("<HHHH")
 SPEED_FIX_KF_STRUCT = struct.Struct("<HHH")
+MAX_VALID_SPEED_RAW = 0xFAFF
 
 CSV_COLUMNS = (
     "elapsed_sec",
@@ -81,8 +82,9 @@ def decode_frame(can_id, data):
 
     if can_id == CAN_ID_SPEED_FIX_KF:
         speed_raw, pos_fix_raw, kf_update_raw = SPEED_FIX_KF_STRUCT.unpack_from(data)
+        speed_kph = speed_raw * 0.00390625 if speed_raw <= MAX_VALID_SPEED_RAW else float("nan")
         return {
-            "speed_kph": speed_raw * 0.00390625,
+            "speed_kph": speed_kph,
             "pos_fix": pos_fix_raw,
             # "kf_update_raw": kf_update_raw,
         }
